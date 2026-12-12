@@ -1,0 +1,40 @@
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# PHP dependencies
+/vendor/
+composer.phar
+
+# Node.js dependencies
+/node_modules/
+
+# Vercel
+/.vercel/
+
+# Local database exports
+*.sql
+!schema.sql
+
+# Uploaded files
+/uploads/books/*
+!/uploads/books/.gitkeep
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+/tmp/
+error_log
+
+# IDE and editor settings
+/.vscode/
+/.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

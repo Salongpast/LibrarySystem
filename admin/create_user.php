@@ -97,7 +97,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
     <header class="navbar sti-header px-3 px-md-4">
         <a class="navbar-brand text-white d-flex align-items-center gap-3" href="../index.php">
-
             <span class="sti-mark">STI</span>
             <span>Library Management System</span>
         </a>
@@ -107,17 +106,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <!-- Sidebar -->
         <aside class="sti-sidebar p-3">
-
             <div class="small text-uppercase sidebar-label mb-3">Administrator portal</div>
-
             <nav class="nav flex-column gap-2">
-
                 <a class="nav-link" href="dashboard.php"><i class="bi bi-grid me-2"></i> Dashboard</a>
-
                 <a class="nav-link active" href="create_user.php"><i class="bi bi-person-plus me-2"></i> Create Account</a>
-
                 <a class="nav-link" href="users.php"><i class="bi bi-people me-2"></i> Manage Accounts</a>
-
                 <a class="nav-link" href="../logout.php"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
             </nav>
         </aside>
@@ -203,13 +196,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         <!-- Buttons -->
                         <button type="submit" class="btn btn-primary">
-
                             <i class="bi bi-person-plus me-1"></i>
                             Create Account
                         </button>
 
                         <a href="users.php" class="btn btn-outline-secondary">
-
                             Cancel
                         </a>
                     </form>

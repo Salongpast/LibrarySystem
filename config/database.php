@@ -1,5 +1,4 @@
 <?php
-
 $host = "localhost";
 $dbname = "library_management";
 $username = "root";
@@ -21,7 +20,6 @@ try {
         PDO::ATTR_DEFAULT_FETCH_MODE,
         PDO::FETCH_ASSOC
     );
-
 } catch (PDOException $e) {
     error_log($e->getMessage());
     die("Database connection failed.");

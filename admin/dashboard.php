@@ -1,5 +1,4 @@
 <?php
-
 require_once '../includes/auth.php';
 
 requireAdmin();
@@ -26,8 +25,15 @@ requireAdmin();
     <aside class="sti-sidebar p-3">
         <div class="small text-uppercase sidebar-label mb-3">Administrator portal</div>
         <nav class="nav flex-column gap-2">
-            <a class="nav-link active" aria-current="page" href="dashboard.php"><i class="bi bi-grid me-2"></i>Dashboard</a>
-            <a class="nav-link" href="../logout.php"><i class="bi bi-box-arrow-right me-2"></i>Logout</a>
+
+            <a class="nav-link active" href="dashboard.php"><i class="bi bi-grid me-2"></i> Dashboard</a>
+
+            <a class="nav-link" href="create_user.php"><i class="bi bi-person-plus me-2"></i> Create Account</a>
+
+            <a class="nav-link" href="users.php"><i class="bi bi-people me-2"></i> Manage Accounts</a>
+
+            <a class="nav-link" href="../logout.php"><i class="bi bi-box-arrow-right me-2"></i> Logout</a>
+
         </nav>
     </aside>
     <main class="p-4 flex-grow-1">

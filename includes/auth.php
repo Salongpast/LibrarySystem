@@ -1,9 +1,7 @@
 <?php
-
 session_start();
 
 function requireLogin() {
-
     if (!isset($_SESSION['user_id'])) {
         header('Location: /library/login.php');
         exit;
@@ -11,7 +9,6 @@ function requireLogin() {
 }
 
 function requireAdmin() {
-
     requireLogin();
 
     if ($_SESSION['role'] !== 'admin') {
@@ -21,7 +18,6 @@ function requireAdmin() {
 }
 
 function requireStudent() {
-
     requireLogin();
 
     if ($_SESSION['role'] !== 'student') {
@@ -31,7 +27,6 @@ function requireStudent() {
 }
 
 function requireLibrarian() {
-
     requireLogin();
 
     if ($_SESSION['role'] !== 'librarian') {

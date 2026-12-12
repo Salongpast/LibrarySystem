@@ -1,19 +1,56 @@
+/* GLOBAL VARIABLES */
+
 :root {
+  /* Brand colors */
   --sti-blue: #0054a6;
   --sti-dark-blue: #003b73;
   --sti-yellow: #ffd200;
+  --sti-dark-yellow: #e6bd00;
+
+  /* Background colors */
+  --page-bg: #f5f6f8;
+  --card-bg: #ffffff;
+
+  /* Text colors */
+  --text-color: #212529;
+  --text-light: #ffffff;
+  --sidebar-label-color: #d5e5f5;
+
+  /* Border colors */
+  --border-color: #dee2e6;
+
+  /* Layout */
+  --header-height: 64px;
+  --sidebar-width: 220px;
+  --border-radius: 5px;
+
+  /* Typography */
+  --font-family: Arial, sans-serif;
+
+  /* Bootstrap overrides */
+  --bs-body-bg: var(--page-bg);
+  --bs-body-color: var(--text-color);
+  --bs-body-font-family: var(--font-family);
+  --bs-border-color: var(--border-color);
+  --bs-link-color: var(--sti-blue);
+  --bs-link-hover-color: var(--sti-dark-blue);
 }
 
+/* BODY */
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f6f8;
-  color: #212529;
+  font-family: var(--font-family);
+  background: var(--page-bg);
+  color: var(--text-color);
+  margin: 0;
 }
+
+/* HEADER */
 
 .sti-header {
   background: var(--sti-blue);
   border-bottom: 4px solid var(--sti-yellow);
-  min-height: 64px;
+  min-height: var(--header-height);
 }
 
 .sti-mark {
@@ -28,58 +65,195 @@ body {
   white-space: normal;
 }
 
+/* CARDS */
+
+.card {
+  --bs-card-bg: var(--card-bg);
+  --bs-card-color: var(--text-color);
+  --bs-card-border-color: var(--border-color);
+  border-radius: var(--border-radius);
+}
+
 .auth-card {
   max-width: 460px;
   border-top: 4px solid var(--sti-blue);
 }
 
-.card {
-  border-radius: 5px;
-}
+/* PRIMARY BUTTON */
 
 .btn-primary {
-  --bs-btn-bg: #0054a6;
-  --bs-btn-border-color: #0054a6;
-  --bs-btn-hover-bg: #003b73;
-  --bs-btn-hover-border-color: #003b73;
-  --bs-btn-active-bg: #003b73;
+  --bs-btn-color: var(--text-light);
+  --bs-btn-bg: var(--sti-blue);
+  --bs-btn-border-color: var(--sti-blue);
+  --bs-btn-hover-color: var(--text-light);
+  --bs-btn-hover-bg: var(--sti-dark-blue);
+  --bs-btn-hover-border-color: var(--sti-dark-blue);
+  --bs-btn-active-color: var(--text-light);
+  --bs-btn-active-bg: var(--sti-dark-blue);
+  --bs-btn-active-border-color: var(--sti-dark-blue);
+  --bs-btn-disabled-color: var(--text-light);
+  --bs-btn-disabled-bg: var(--sti-blue);
+  --bs-btn-disabled-border-color: var(--sti-blue);
 }
 
+/* WARNING BUTTON */
+
 .btn-warning {
-  --bs-btn-bg: #ffd200;
-  --bs-btn-border-color: #ffd200;
+  --bs-btn-color: var(--text-color);
+  --bs-btn-bg: var(--sti-yellow);
+  --bs-btn-border-color: var(--sti-yellow);
+  --bs-btn-hover-color: var(--text-color);
+  --bs-btn-hover-bg: var(--sti-dark-yellow);
+  --bs-btn-hover-border-color: var(--sti-dark-yellow);
+  --bs-btn-active-color: var(--text-color);
+  --bs-btn-active-bg: var(--sti-dark-yellow);
+  --bs-btn-active-border-color: var(--sti-dark-yellow);
+  --bs-btn-disabled-color: var(--text-color);
+  --bs-btn-disabled-bg: var(--sti-yellow);
+  --bs-btn-disabled-border-color: var(--sti-yellow);
 }
+
+/* OUTLINE PRIMARY BUTTON */
+
+.btn-outline-primary {
+  --bs-btn-color: var(--sti-blue);
+  --bs-btn-border-color: var(--sti-blue);
+  --bs-btn-hover-color: var(--text-light);
+  --bs-btn-hover-bg: var(--sti-blue);
+  --bs-btn-hover-border-color: var(--sti-blue);
+  --bs-btn-active-color: var(--text-light);
+  --bs-btn-active-bg: var(--sti-dark-blue);
+  --bs-btn-active-border-color: var(--sti-dark-blue);
+  --bs-btn-disabled-color: var(--sti-blue);
+  --bs-btn-disabled-border-color: var(--sti-blue);
+}
+
+/* BUTTON FOCUS */
+
+.btn-primary:focus-visible,
+.btn-outline-primary:focus-visible {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--sti-blue) 30%, transparent);
+}
+
+.btn-warning:focus-visible {
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--sti-yellow) 40%, transparent);
+}
+
+/* LINKS */
 
 a {
   color: var(--sti-blue);
 }
 
-.dashboard-layout {
-  display: flex;
-  min-height: calc(100vh - 64px);
+a:hover {
+  color: var(--sti-dark-blue);
 }
 
+/* FORM CONTROLS */
+
+.form-control,
+.form-select {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border-color: var(--sti-blue);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--sti-blue) 20%, transparent);
+}
+
+.form-check-input:checked {
+  background-color: var(--sti-blue);
+  border-color: var(--sti-blue);
+}
+
+.form-check-input:focus {
+  border-color: var(--sti-blue);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--sti-blue) 20%, transparent);
+}
+
+/* DASHBOARD LAYOUT */
+
+.dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.dashboard-layout main {
+  min-width: 0;
+}
+
+/* SIDEBAR */
+
 .sti-sidebar {
-  width: 220px;
+  width: var(--sidebar-width);
   flex-shrink: 0;
   background: var(--sti-dark-blue);
 }
 
 .sidebar-label {
-  color: #d5e5f5;
+  color: var(--sidebar-label-color);
 }
 
 .sti-sidebar .nav-link {
-  color: white;
+  color: var(--text-light);
   border-left: 3px solid transparent;
   border-radius: 3px;
 }
 
 .sti-sidebar .nav-link.active,
 .sti-sidebar .nav-link:hover {
+  color: var(--text-light);
   background: var(--sti-blue);
   border-left-color: var(--sti-yellow);
 }
+
+/* BOOTSTRAP COLOR UTILITIES */
+
+.bg-primary {
+  background-color: var(--sti-blue) !important;
+}
+
+.bg-warning {
+  background-color: var(--sti-yellow) !important;
+}
+
+.text-primary {
+  color: var(--sti-blue) !important;
+}
+
+.text-warning {
+  color: var(--sti-yellow) !important;
+}
+
+.text-bg-primary {
+  background-color: var(--sti-blue) !important;
+  color: var(--text-light) !important;
+}
+
+.text-bg-warning {
+  background-color: var(--sti-yellow) !important;
+  color: var(--text-color) !important;
+}
+
+.border-primary {
+  border-color: var(--sti-blue) !important;
+}
+
+.border-warning {
+  border-color: var(--sti-yellow) !important;
+}
+
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 576px) {
   .dashboard-layout {
@@ -92,5 +266,6 @@ a {
 
   .sti-sidebar .nav {
     flex-direction: row !important;
+    flex-wrap: wrap;
   }
 }

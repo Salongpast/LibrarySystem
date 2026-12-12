@@ -1,12 +1,9 @@
 <?php
-
 require_once 'config/database.php';
-
 
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     $student_number = trim($_POST['student_number'] ?? '');
     $first_name = trim($_POST['first_name'] ?? '');
     $last_name = trim($_POST['last_name'] ?? '');
@@ -22,52 +19,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         empty($password)
     ) {
         $error = 'Please fill in all fields.';
-
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'Invalid email address.';
-
     } elseif (strlen($password) < 8) {
         $error = 'Password must be at least 8 characters.';
-
     } elseif ($password !== $confirm_password) {
         $error = 'Passwords do not match.';
-
     } else {
-
-        $stmt = $pdo->prepare(
-            "SELECT user_id FROM users
-             WHERE email = ? OR student_number = ?"
-        );
+        $stmt = $pdo->prepare("
+            SELECT user_id
+            FROM users
+            WHERE email = ? OR student_number = ?
+        ");
 
         $stmt->execute([$email, $student_number]);
 
         if ($stmt->fetch()) {
             $error = 'Email or student number already exists.';
         } else {
+            $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-            $hashed_password = password_hash(
-                $password,
-                PASSWORD_DEFAULT
-            );
-
-            $stmt = $pdo->prepare(
-                "INSERT INTO users
+            $stmt = $pdo->prepare("
+                INSERT INTO users
                 (student_number, first_name, last_name, email, password, role)
-                VALUES (?, ?, ?, ?, ?, 'student')"
-            );
+                VALUES (?, ?, ?, ?, ?, 'student')
+            ");
 
             try {
                 $stmt->execute([
-                    $student_number,
-                    $first_name,
-                    $last_name,
-                    $email,
-                    $hashed_password
+                   $student_number, $first_name, $last_name, $email, $hashed_password
                 ]);
 
                 header('Location: login.php?registered=1');
                 exit;
-
             } catch (PDOException $e) {
                 error_log($e->getMessage());
                 $error = 'Unable to register account.';
@@ -95,40 +79,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </a>
 </header>
 <main class="container py-5"><section class="card auth-card mx-auto"><div class="card-body p-4"><h1 class="h4 mb-4">Student Registration</h1>
-     
 
     <?php if ($error): ?>
-        <p class="alert alert-danger" role="alert">
-            <?= htmlspecialchars($error) ?>
-        </p>
+        <p class="alert alert-danger" role="alert"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
     <form method="POST">
 
         <div class="mb-3"><label class="form-label" for="student_number">Student Number</label>
         <input class="form-control" id="student_number" type="text" name="student_number" required></div>
-        
 
         <div class="mb-3"><label class="form-label" for="first_name">First Name</label>
         <input class="form-control" id="first_name" type="text" name="first_name" required></div>
-        
 
         <div class="mb-3"><label class="form-label" for="last_name">Last Name</label>
         <input class="form-control" id="last_name" type="text" name="last_name" required></div>
-        
 
         <div class="mb-3"><label class="form-label" for="email">Email</label>
         <input class="form-control" id="email" type="email" name="email" required></div>
-        
 
         <div class="mb-3"><label class="form-label" for="password">Password</label>
-        <input class="form-control" id="password" type="password" name="password"
-               minlength="8" required></div>
-        
+        <input class="form-control" id="password" type="password" name="password" minlength="8" required></div>
 
         <div class="mb-3"><label class="form-label" for="confirm_password">Confirm Password</label>
         <input class="form-control" id="confirm_password" type="password" name="confirm_password" required></div>
-        
 
         <button class="btn btn-primary w-100" type="submit">Register</button>
 
@@ -138,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         Already have an account?
         <a href="login.php">Login</a>
     </p>
-     
+
 </div></section></main>
 </body>
 </html>

@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 
 require_once 'config/database.php';
@@ -7,26 +6,23 @@ require_once 'config/database.php';
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    $stmt = $pdo->prepare(
-        "SELECT * FROM users WHERE email = ?"
-    );
+    $stmt = $pdo->prepare("
+        SELECT *
+        FROM users
+        WHERE email = ?
+    ");
 
     $stmt->execute([$email]);
 
     $user = $stmt->fetch();
 
     if ($user && password_verify($password, $user['password'])) {
-
         if ($user['status'] !== 'active') {
-
             $error = 'Your account is inactive.';
-
         } else {
-
             session_regenerate_id(true);
 
             $_SESSION['user_id'] = $user['user_id'];
@@ -36,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($user['role'] === 'admin') {
                 header('Location: admin/dashboard.php');
-
             } elseif ($user['role'] === 'librarian'){
                 header('Location: librarian/dashboard.php');
             }
@@ -46,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             exit;
         }
-
     } else {
         $error = 'Invalid email or password.';
     }
@@ -73,26 +67,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="container py-5"><section class="card auth-card mx-auto"><div class="card-body p-4"><h1 class="h4 mb-4">Login</h1>
 
     <?php if (isset($_GET['registered'])): ?>
-        <p class="alert alert-success" role="status">
-            Registration successful. You can now log in.
-        </p>
+        <p class="alert alert-success" role="status">Registration successful. You can now log in.</p>
     <?php endif; ?>
 
     <?php if ($error): ?>
-        <p class="alert alert-danger" role="alert">
-            <?= htmlspecialchars($error) ?>
-        </p>
+        <p class="alert alert-danger" role="alert"><?= htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
     <form method="POST">
 
         <div class="mb-3"><label class="form-label" for="email">Email</label>
         <input class="form-control" id="email" type="email" name="email" required></div>
-        
 
         <div class="mb-3"><label class="form-label" for="password">Password</label>
         <input class="form-control" id="password" type="password" name="password" required></div>
-        
 
         <button class="btn btn-primary w-100" type="submit">Login</button>
 

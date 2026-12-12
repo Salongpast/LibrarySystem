@@ -36,7 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($user['role'] === 'admin') {
                 header('Location: admin/dashboard.php');
-            } else {
+
+            } elseif ($user['role'] === 'librarian'){
+                header('Location: librarian/dashboard.php');
+            }
+            else {
                 header('Location: student/dashboard.php');
             }
 
@@ -54,43 +58,51 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Library Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="design/style.css" rel="stylesheet">
 </head>
 <body>
-
-    <h1>Library Management System</h1>
-    <h2>Login</h2>
+<header class="navbar sti-header px-3 px-md-4">
+    <a class="navbar-brand text-white d-flex align-items-center gap-3" href="index.php">
+        <span class="sti-mark">eSTiay</span><span>Library Management System</span>
+    </a>
+</header>
+<main class="container py-5"><section class="card auth-card mx-auto"><div class="card-body p-4"><h1 class="h4 mb-4">Login</h1>
 
     <?php if (isset($_GET['registered'])): ?>
-        <p style="color: green;">
+        <p class="alert alert-success" role="status">
             Registration successful. You can now log in.
         </p>
     <?php endif; ?>
 
     <?php if ($error): ?>
-        <p style="color: red;">
+        <p class="alert alert-danger" role="alert">
             <?= htmlspecialchars($error) ?>
         </p>
     <?php endif; ?>
 
     <form method="POST">
 
-        <label>Email</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" type="email" name="email" required></div>
+        
 
-        <label>Password</label><br>
-        <input type="password" name="password" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" type="password" name="password" required></div>
+        
 
-        <button type="submit">Login</button>
+        <button class="btn btn-primary w-100" type="submit">Login</button>
 
     </form>
 
-    <p>
+    <p class="mt-3 mb-0 text-center small">
         Don't have an account?
         <a href="register.php">Register</a>
     </p>
 
+</div></section></main>
 </body>
 </html>

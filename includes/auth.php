@@ -29,3 +29,13 @@ function requireStudent() {
         exit('Access denied.');
     }
 }
+
+function requireLibrarian() {
+
+    requireLogin();
+
+    if ($_SESSION['role'] !== 'librarian') {
+        http_response_code(403);
+        exit('Access denied.');
+    }
+}

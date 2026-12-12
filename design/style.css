@@ -1,0 +1,96 @@
+:root {
+  --sti-blue: #0054a6;
+  --sti-dark-blue: #003b73;
+  --sti-yellow: #ffd200;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6f8;
+  color: #212529;
+}
+
+.sti-header {
+  background: var(--sti-blue);
+  border-bottom: 4px solid var(--sti-yellow);
+  min-height: 64px;
+}
+
+.sti-mark {
+  background: var(--sti-yellow);
+  color: var(--sti-dark-blue);
+  font-weight: 800;
+  padding: 4px 10px;
+}
+
+.navbar-brand {
+  font-size: 1rem;
+  white-space: normal;
+}
+
+.auth-card {
+  max-width: 460px;
+  border-top: 4px solid var(--sti-blue);
+}
+
+.card {
+  border-radius: 5px;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0054a6;
+  --bs-btn-border-color: #0054a6;
+  --bs-btn-hover-bg: #003b73;
+  --bs-btn-hover-border-color: #003b73;
+  --bs-btn-active-bg: #003b73;
+}
+
+.btn-warning {
+  --bs-btn-bg: #ffd200;
+  --bs-btn-border-color: #ffd200;
+}
+
+a {
+  color: var(--sti-blue);
+}
+
+.dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+
+.sti-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--sti-dark-blue);
+}
+
+.sidebar-label {
+  color: #d5e5f5;
+}
+
+.sti-sidebar .nav-link {
+  color: white;
+  border-left: 3px solid transparent;
+  border-radius: 3px;
+}
+
+.sti-sidebar .nav-link.active,
+.sti-sidebar .nav-link:hover {
+  background: var(--sti-blue);
+  border-left-color: var(--sti-yellow);
+}
+
+@media (max-width: 576px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .sti-sidebar {
+    width: 100%;
+  }
+
+  .sti-sidebar .nav {
+    flex-direction: row !important;
+  }
+}

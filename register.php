@@ -2,7 +2,6 @@
 
 require_once 'config/database.php';
 
-echo "Database connected successfully!";
 
 $error = '';
 
@@ -82,54 +81,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-     <meta charset="UTF-8">
-     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <title>Document</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Registration | Library Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="design/style.css" rel="stylesheet">
 </head>
 <body>
-     <h1>Student Registration</h1>
+<header class="navbar sti-header px-3 px-md-4">
+    <a class="navbar-brand text-white d-flex align-items-center gap-3" href="index.php">
+        <span class="sti-mark">STI</span><span>Library Management System</span>
+    </a>
+</header>
+<main class="container py-5"><section class="card auth-card mx-auto"><div class="card-body p-4"><h1 class="h4 mb-4">Student Registration</h1>
+     
 
     <?php if ($error): ?>
-        <p style="color: red;">
+        <p class="alert alert-danger" role="alert">
             <?= htmlspecialchars($error) ?>
         </p>
     <?php endif; ?>
 
     <form method="POST">
 
-        <label>Student Number</label><br>
-        <input type="text" name="student_number" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="student_number">Student Number</label>
+        <input class="form-control" id="student_number" type="text" name="student_number" required></div>
+        
 
-        <label>First Name</label><br>
-        <input type="text" name="first_name" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="first_name">First Name</label>
+        <input class="form-control" id="first_name" type="text" name="first_name" required></div>
+        
 
-        <label>Last Name</label><br>
-        <input type="text" name="last_name" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="last_name">Last Name</label>
+        <input class="form-control" id="last_name" type="text" name="last_name" required></div>
+        
 
-        <label>Email</label><br>
-        <input type="email" name="email" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="email">Email</label>
+        <input class="form-control" id="email" type="email" name="email" required></div>
+        
 
-        <label>Password</label><br>
-        <input type="password" name="password"
-               minlength="8" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="password">Password</label>
+        <input class="form-control" id="password" type="password" name="password"
+               minlength="8" required></div>
+        
 
-        <label>Confirm Password</label><br>
-        <input type="password" name="confirm_password" required>
-        <br><br>
+        <div class="mb-3"><label class="form-label" for="confirm_password">Confirm Password</label>
+        <input class="form-control" id="confirm_password" type="password" name="confirm_password" required></div>
+        
 
-        <button type="submit">Register</button>
+        <button class="btn btn-primary w-100" type="submit">Register</button>
 
     </form>
 
-    <p>
+    <p class="mt-3 mb-0 text-center small">
         Already have an account?
         <a href="login.php">Login</a>
     </p>
      
+</div></section></main>
 </body>
 </html>
